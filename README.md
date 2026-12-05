@@ -21,6 +21,12 @@ Write a post. Use when bringing a subject from one community into another so new
 
 Carries a subject from one community into another with a hook, a plain how-it-works and an emotional push.
 
+#### code-quality
+
+Enforce internal software maintainability, modularity, and implementation reliability across all agent harnesses and projects. Use before naming target source files in a plan or sub-agent brief, before writing production code, and when reviewing or accepting code quality.
+
+Enforces planning-time anti-bloat file and function bounds, fail-closed error handling, separable test architecture, and a four-gate acceptance protocol, with progressive on-demand references (`references/lang/rust.md`, `references/lang/swift.md`, `references/platform/apple-gui.md`) and a zero-dependency transcript bloat analyzer (`scripts/trace_transcript_bloat.py`).
+
 #### documentation
 
 Write documents. Use when documenting.
@@ -86,14 +92,14 @@ Produces 2–4 genuinely different candidates against a single criterion, blinds
 ```bash
 # Install the skills globally to Pi
 npx skills add WeZZard/secretary -g -a pi \
-  --skill be-creative --skill bridge-on-x --skill documentation --skill explore --skill get-mood-on-x --skill presentation --skill repo-risk-audit --skill troubleshoot \
+  --skill be-creative --skill bridge-on-x --skill code-quality --skill documentation --skill explore --skill get-mood-on-x --skill presentation --skill repo-risk-audit --skill troubleshoot \
   --skill code-review --skill communicate --skill experiment
 
 # Verify with:
 npx skills list -g
 
 # Update after a change in this repo:
-npx skills update be-creative bridge-on-x documentation explore get-mood-on-x presentation repo-risk-audit troubleshoot \
+npx skills update be-creative bridge-on-x code-quality documentation explore get-mood-on-x presentation repo-risk-audit troubleshoot \
   code-review communicate experiment
 ```
 
@@ -118,6 +124,16 @@ skills/
 │       └── visual.md
 ├── bridge-on-x/
 │   └── SKILL.md
+├── code-quality/
+│   ├── SKILL.md
+│   ├── references/
+│   │   ├── lang/
+│   │   │   ├── rust.md
+│   │   │   └── swift.md
+│   │   └── platform/
+│   │       └── apple-gui.md
+│   └── scripts/
+│       └── trace_transcript_bloat.py
 ├── code-review/
 │   └── SKILL.md
 ├── communicate/
