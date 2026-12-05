@@ -39,6 +39,12 @@ Explore requirements. Use when starting a design discussion.
 
 Clarifies goals, intents, constraints, boundaries, and limitations from a top-down perspective. Settles each question from model knowledge, the internet, an experiment, or the user, in that order, and labels every inferred requirement with its source.
 
+#### gate-hooks
+
+Install and verify zero-dependency repository Git gates, first-party cross-harness `PreToolUse` anti-bypass hooks, and cross-harness skill symlinks.
+
+Packages a standard-library anti-bypass policy kernel (`scripts/gate_guard.py`), an idempotent repository installer (`scripts/install_repo_gates.py`) targeting Antigravity, Claude Code, Codex, Pi, and OpenCode via their official native repo-local configs, and a non-invasive skill symlink synchronizer (`scripts/sync_harness_skills.py`) that never versions or modifies global `AGENTS.md` / `CLAUDE.md`.
+
 #### get-mood-on-x
 
 Use before writing anything for an X account, and whenever that read may have changed: get a fresh read on who the author is, whom the author speaks for, and who the audience is right now, then hand a short brief to the writing skill, such as bridge-on-x.
@@ -90,16 +96,21 @@ Produces 2–4 genuinely different candidates against a single criterion, blinds
 ## Installation
 
 ```bash
-# Install the skills globally to Pi
+# Canonical multi-harness installation (~/.agents/skills + uniform per-skill symlinks across
+# Antigravity, Claude Code, Pi, OpenCode, and Codex — never touches ~/AGENTS.md or ~/CLAUDE.md):
+python3 skills/gate-hooks/scripts/sync_harness_skills.py
+python3 skills/gate-hooks/scripts/sync_harness_skills.py --check
+
+# Or install individual skills to Pi via npx skills:
 npx skills add WeZZard/secretary -g -a pi \
-  --skill be-creative --skill bridge-on-x --skill code-quality --skill documentation --skill explore --skill get-mood-on-x --skill presentation --skill repo-risk-audit --skill troubleshoot \
+  --skill be-creative --skill bridge-on-x --skill code-quality --skill documentation --skill explore --skill gate-hooks --skill get-mood-on-x --skill presentation --skill repo-risk-audit --skill troubleshoot \
   --skill code-review --skill communicate --skill experiment
 
 # Verify with:
 npx skills list -g
 
 # Update after a change in this repo:
-npx skills update be-creative bridge-on-x code-quality documentation explore get-mood-on-x presentation repo-risk-audit troubleshoot \
+npx skills update be-creative bridge-on-x code-quality documentation explore gate-hooks get-mood-on-x presentation repo-risk-audit troubleshoot \
   code-review communicate experiment
 ```
 
@@ -146,6 +157,12 @@ skills/
 │   └── SKILL.md
 ├── explore/
 │   └── SKILL.md
+├── gate-hooks/
+│   ├── SKILL.md
+│   └── scripts/
+│       ├── gate_guard.py
+│       ├── install_repo_gates.py
+│       └── sync_harness_skills.py
 ├── get-mood-on-x/
 │   └── SKILL.md
 ├── presentation/
